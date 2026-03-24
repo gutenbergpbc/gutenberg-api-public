@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY gutenberg_server/web/package.json gutenberg_server/web/package-lock.json* ./
+RUN npm ci
+
+COPY gutenberg_server/web/ .
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "start"]

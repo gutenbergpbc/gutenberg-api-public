@@ -1,0 +1,14 @@
+[Unit]
+Description=Gutenberg Console (Next.js)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gutenberg-api/gutenberg_server/web
+EnvironmentFile=/home/ubuntu/gutenberg-api/.env
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install uv
+
+COPY pyproject.toml .
+COPY gutenberg/ gutenberg/
+RUN uv pip install --system -e ".[dev]"
+
+COPY gutenberg_server/ gutenberg_server/
+COPY alembic/ alembic/
+COPY alembic.ini .
+COPY modal_app.py .
+COPY tests/ tests/
+
+EXPOSE 8099
+
+CMD ["uvicorn", "gutenberg_server.app:app", "--host", "0.0.0.0", "--port", "8099"]

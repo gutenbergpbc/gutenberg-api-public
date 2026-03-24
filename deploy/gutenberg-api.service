@@ -1,0 +1,14 @@
+[Unit]
+Description=Gutenberg API
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gutenberg-api
+EnvironmentFile=/home/ubuntu/gutenberg-api/.env
+ExecStart=/home/ubuntu/gutenberg-api/.venv/bin/uvicorn gutenberg_server.app:app --host 127.0.0.1 --port 8099
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

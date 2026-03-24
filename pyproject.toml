@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gutenberg-server"
+version = "0.2.0"
+description = "Gutenberg SAE Activation API server"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "asyncpg>=0.30",
+    "sqlalchemy[asyncio]>=2.0",
+    "alembic>=1.14",
+    "boto3>=1.35",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "httpx>=0.28",
+    "pyarrow>=18.0",
+    "openai>=1.0",
+    "passlib[argon2]>=1.7",
+    "typer>=0.15",
+    "rich>=13.0",
+    "scipy>=1.10",
+    "duckdb>=1.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "gutenberg-python",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+gutenberg-server = "gutenberg_server.cli:app"
+
+[tool.uv.sources]
+gutenberg-python = { path = "gutenberg", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["gutenberg_server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
